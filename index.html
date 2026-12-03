@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokrov</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Pokrov</div>
+  <nav class="menu">
+    <button class="menu-btn" data-page="obs">Настройка OBS</button>
+    <button class="menu-btn" data-page="analyzer">Анализ</button>
+    <button class="menu-btn" data-page="parser">Настройка парсера</button>
+  </nav>
+</header>
+<main id="content" class="page-content"></main>
+<div class="footer">Pokrov — ассистент покерного анализа</div>
+
+<!-- Страницы загружаются из pages/*.html (нужен локальный http-сервер) -->
+
+<script src="js/store.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/table_parser.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/parser_template.js"></script>
+<script src="js/obs.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+

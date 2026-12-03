@@ -1,0 +1,26 @@
+<div class="card">
+  <h2>Настройка OBS</h2>
+  <div class="status off" id="obs-status">Не подключено</div>
+  <div class="row">
+    <span class="field"><label>Адрес</label><input id="obs-url" placeholder="ws://localhost:4455"></span>
+    <span class="field"><label>Пароль</label><input id="obs-pass" type="password"></span>
+    <button id="obs-connect">Подключить</button>
+    <button id="obs-disconnect" class="ghost">Отключить</button>
+  </div>
+</div>
+<div class="card">
+  <h2>Живой просмотр</h2>
+  <div class="row">
+    <span class="field"><label>Источник (пусто — текущая сцена)</label><input id="obs-source"></span>
+    <span class="field"><label>Ширина, px</label><input id="obs-width" type="number" value="0"></span>
+    <span class="field"><label>Качество JPEG</label><input id="obs-quality" type="number" value="70" min="10" max="100"></span>
+    <span class="field"><label>Интервал, мс</label><input id="obs-interval" type="number" value="200" min="50" step="50"></span>
+  </div>
+  <div class="row">
+    <button id="obs-start">Старт</button>
+    <button id="obs-stop" class="ghost">Стоп</button>
+  </div>
+  <img id="obs-video-frame" alt="Превью появится после старта">
+  <p class="small">Требуется OBS 28+ с включённым WebSocket-сервером:
+  Инструменты → Настройки WebSocket Server → включить, порт 4455.</p>
+</div>

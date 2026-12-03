@@ -1,0 +1,30 @@
+<div class="card">
+  <h2>Настройка парсера</h2>
+  <div class="status off" id="ps-status">Поток не активен</div>
+  <div class="row">
+    <span class="field"><label>Режим нарезки</label>
+      <select id="ps-mode">
+        <option value="auto">Автоматическая (сетка)</option>
+        <option value="manual">Ручные области</option>
+      </select></span>
+    <span class="field"><label>Сетка</label>
+      <select id="ps-layout">
+        <option value="1x1">1 стол</option>
+        <option value="2x1">2 в ряд</option>
+        <option value="2x2">2 × 2</option>
+        <option value="3x2">3 × 2</option>
+      </select></span>
+    <button id="ps-clear" class="ghost">Очистить области</button>
+  </div>
+  <p class="small">В ручном режиме растягивайте прямоугольники мышью поверх превью — каждая область станет отдельным столом.</p>
+  <p class="pp-hint" id="ps-hint"></p>
+  <div id="ps-view">
+    <img id="ps-stream" alt="Стрим появится после старта в OBS">
+    <div id="ps-overlay"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Шаблоны парсинга столов</h2>
+  <div id="tpl-root"></div>
+</div>

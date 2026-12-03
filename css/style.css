@@ -1,0 +1,267 @@
+:root{
+  --bg:#12141a; --panel:#1b1f29; --panel2:#232936; --line:#2e3646;
+  --text:#e6e9f0; --muted:#9aa3b5; --accent:#4caf50; --accent2:#2196f3;
+  --bad:#e05555; --radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.5 "Segoe UI",Arial,sans-serif}
+.topbar{display:flex;align-items:center;gap:24px;padding:12px 20px;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:18px}
+.menu{display:flex;gap:8px}
+.menu-btn{background:transparent;color:var(--muted);border:1px solid var(--line);
+  padding:8px 14px;border-radius:var(--radius);cursor:pointer;font-size:14px}
+.menu-btn:hover{color:var(--text)}
+.menu-btn.active{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.page-content{max-width:1100px;margin:24px auto;padding:0 16px}
+.footer{text-align:center;color:var(--muted);padding:18px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:140px}
+.field label{font-size:12px;color:var(--muted)}
+input,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:8px 10px;border-radius:8px;font-size:14px;outline:none}
+input:focus{border-color:var(--accent2)}
+button{background:var(--accent2);border:none;color:#fff;padding:9px 16px;
+  border-radius:8px;cursor:pointer;font-size:14px}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:var(--panel2);border:1px solid var(--line)}
+button.ok{background:var(--accent)}
+button.bad{background:var(--bad)}
+.small{font-size:12px;color:var(--muted)}
+.status{font-size:14px;padding:4px 0}
+.status.on{color:var(--accent)} .status.off{color:var(--bad)}
+#obs-video-frame{max-width:100%;border:1px solid var(--line);border-radius:var(--radius);
+  margin-top:12px;display:none}
+#obs-video-frame.show{display:block}
+.an-canvas-box{position:relative;margin-top:12px}
+#an-canvas{max-width:100%;border:1px solid var(--line);border-radius:var(--radius);
+  cursor:crosshair}
+.table-item{display:flex;gap:14px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:var(--radius);padding:12px;margin-top:10px}
+.crop-thumb{border-radius:6px;border:1px solid var(--line)}
+.chart{border-collapse:collapse;margin-top:8px}
+.chart td{width:34px;height:30px;text-align:center;font-size:12px;
+  border:1px solid var(--line);border-radius:4px}
+.chart td.in{background:rgba(76,175,80,.35);color:#c9f0cb}
+.chart td.out{color:var(--muted)}
+.hand{font-size:34px;font-weight:700;letter-spacing:4px;margin:10px 0}
+.hand-red{color:#ff6b6b} .hand-black{color:#e6e9f0}
+.verdict{font-size:18px;margin:12px 0;min-height:26px}
+.verdict.ok{color:var(--accent)} .verdict.bad{color:var(--bad)}
+textarea{width:100%;min-height:180px;background:var(--panel2);color:var(--text);
+  border:1px solid var(--line);border-radius:8px;padding:10px;font-family:Consolas,monospace}
+
+
+/* === Pokrov: дополнение для obs / analyzer / parser (стили выше не меняются) === */
+pre.json{white-space:pre-wrap;font-size:12px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:8px;padding:10px;
+  font-family:Consolas,monospace;max-height:340px;overflow:auto}
+details{margin-top:8px}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details summary:hover{color:var(--text)}
+.pa-head{font-weight:600;margin-bottom:8px}
+.opt-list{margin:6px 0}
+.opt-row{display:flex;align-items:center;gap:10px;margin:4px 0}
+.opt-name{min-width:140px}
+.opt-bar{height:10px;border-radius:5px;background:var(--accent2);min-width:2px}
+.opt-val{font-size:12px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+.crop-thumb{display:block;max-width:100%;margin:8px 0}
+#ps-view{position:relative;display:inline-block;max-width:100%;margin-top:10px}
+#ps-stream{display:block;max-width:100%;border:1px solid var(--line);border-radius:var(--radius)}
+#ps-overlay{position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair}
+.region-box{position:absolute;pointer-events:none;border:2px dashed var(--accent2);
+  background:rgba(33,150,243,.10);border-radius:4px;overflow:hidden}
+.region-tag{position:absolute;left:6px;top:4px;background:rgba(0,0,0,.65);
+  color:var(--text);font-size:12px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+
+/* === Pokrov v11-v13: вкладка анализа ================================ */
+.an-legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;
+  font-size:13px;color:var(--muted)}
+.an-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;
+  margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
+/* Доска: бесшовная сетка — столы вплотную, в сумме как исходный кадр OBS.
+   --cols/--rows задаёт parser.js по текущему макету нарезки. */
+.an-board{display:grid;width:100%;background:#10141b;
+  grid-template-columns:repeat(var(--cols,1),1fr);
+  grid-template-rows:repeat(var(--rows,1),1fr);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.an-cell{position:absolute;overflow:hidden;background:var(--panel2);
+  min-width:0;min-height:0}
+.an-fill{display:block;width:100%;height:100%}
+.an-wait{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;color:var(--muted);font-size:13px}
+.an-tag{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.62);
+  color:#dbe4f0;font-size:11px;padding:2px 6px;white-space:nowrap;z-index:3}
+/* Оверлей решений: вертикальные полосы на всю высоту стола */
+.ovr{position:absolute;inset:0;pointer-events:none}
+.ovr-band{position:absolute;top:0;height:100%}
+/* === Pokrov v15 ===================================================== */
+/* v15: рамка только вокруг всего стола (на .ovr), не вокруг каждой полосы;
+   цвет рамки задаёт parser.js по предпочтительному действию (макс. вес):
+   красный — пуш, белый — пас, зелёный — колл, жёлтый — рейз. Пока анализа
+   нет — нейтральная рамка цвета линий. */
+.ovr{border:2px solid var(--line);box-sizing:border-box}
+/* v15: вырезанный кадр сохраняет пропорции внутри ячейки — без растяжения,
+   при несовпадении пропорций поля цвета фона доски */
+.an-fill{object-fit:contain;background:#10141b}
+/* Пас теперь белый полупрозрачный (rgba(255,255,255,0.18)) — значение
+   задаётся в parser.js (OVR_COLORS) и инлайн в легенде analyzer.html */
+/* Кнопки правки/удаления областей. region-box был pointer-events:none —
+   кнопкам возвращаем интерактивность; overflow убираем, чтобы не резало */
+.region-box{overflow:visible}
+.region-btns{pointer-events:auto;position:absolute;right:3px;top:3px;
+  display:flex;gap:4px;z-index:2}
+.region-btn{font-size:11px;padding:2px 8px;border-radius:5px;cursor:pointer;
+  background:rgba(0,0,0,.72);color:var(--text);border:1px solid var(--line)}
+.region-btn:hover{border-color:var(--accent2)}
+/* Выбранная для замены область — зелёная рамка */
+.region-box.editing{border-color:var(--accent);background:rgba(76,175,80,.12)}
+.pp-hint{font-size:12px;color:var(--muted);margin:8px 0 4px;min-height:16px}
+
+/* === Pokrov v16 ===================================================== */
+/* Заголовок страницы анализа: селектор режима оверлея прибит вправо */
+.an-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.an-head h2{margin:0}
+/* v17: ячейки снова в сетке доски (положение задаёт grid, не left/top) —
+   доска не вылезает за окно, последовательность рядов сохраняется */
+.an-cell{position:relative}
+/* Режим «Только рекомендация»: сплошная заливка цветом лучшего действия
+   (цвет ставит parser.js), панель вариантов — справа внизу */
+/* v17: страховка от переполнения — доска не шире окна, выступания скрыты */
+.an-board{max-width:100%;overflow:hidden}
+.ovr-panel{position:absolute;right:2px;bottom:2px;width:30%;height:15%;
+  background:#1b1f29;border:1px solid var(--line);border-radius:4px;
+  color:var(--text);font-size:10px;line-height:1.25;padding:2px 5px;
+  white-space:pre;overflow:hidden;z-index:4;text-align:left}
+
+/* === Pokrov v18: сцена анализа — исходный кадр + оверлеи по областям == */
+/* Сцена повторяет пропорции кадра (aspect-ratio ставит parser.js),
+   оверлеи позиционируются в процентах сцены по rect областей нарезки */
+.an-stage{position:relative;width:100%;max-width:100%;background:#10141b;
+  border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;margin-top:10px}
+.an-src{display:block;width:100%;height:100%;object-fit:fill}
+.an-wait{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;color:var(--muted);font-size:13px;z-index:1}
+.an-stage:not(.waiting) .an-wait{display:none}
+.an-layer{position:absolute;inset:0;z-index:2}
+/* Оверлей стола: left/top/width/height в % задаёт parser.js по rect
+   области нарезки; рамка — на весь стол */
+.ovr{inset:auto}
+.ovr-bands{position:absolute;inset:0}
+.ovr-best{position:absolute;inset:0}
+/* Шкала решения: непрозрачная, справа внизу, 30% x 15%,
+   внутри — те же вертикальные полосы по весам, что и в режиме bands */
+.ovr-panel{position:absolute;right:0;bottom:0;width:30%;height:15%;
+  background:#1b1f29;border:1px solid var(--line);border-radius:4px;
+  z-index:3;overflow:hidden}
+
+/* === Pokrov v19 ===================================================== */
+/* Панель рекомендации: строго 30% x 15% от самого оверлея (без
+   минимальных размеров — пропорции честные на любых областях),
+   непрозрачная и лежит поверх заливки действия */
+.ovr-panel{z-index:4}
+/* Имя стола — слева сверху оверлея (перебивает правило v11-v13) */
+.an-tag{left:0;top:0;bottom:auto}
+/* === Pokrov v21 ===================================================== */
+/* Шкала решения (маленький прямоугольник справа внизу в режиме
+   «Только рекомендация»): яркая — плотные цвета полос ставит parser.js
+   через OVR_SCALE; непрозрачный фон, светлая рамка и z-index:5 —
+   строго поверх заливки действия (у заливки z-index не задан) */
+.ovr-panel{z-index:5;background:#0f1520;border-color:rgba(255,255,255,.6)}
+/* Текст основного действия — крупно в центре оверлея (режим best);
+   цвет текста задаёт parser.js по типу действия */
+.ovr-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:22px;font-weight:700;white-space:nowrap;z-index:2;
+  text-shadow:0 1px 4px rgba(0,0,0,.85);pointer-events:none}
+
+/* === Pokrov v2 (база v1): разворот сцены на всё окно ================ */
+/* Иконки на самой сцене, справа сверху: прозрачны, пока курсор вне
+   зоны изображения, появляются при наведении. В развёрнутом виде
+   «Развернуть» скрывается, её место занимает «Свернуть» (тоже по
+   наведению). */
+.an-fs-btn{position:absolute;top:8px;right:8px;z-index:60;width:34px;height:34px;
+  padding:0;margin:0;line-height:0;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;border-radius:8px;color:#fff;
+  background:rgba(15,21,32,.78);border:1px solid rgba(255,255,255,.35);
+  opacity:0;pointer-events:none;transition:opacity .15s}
+.an-stage:hover .an-fs-btn{opacity:.85;pointer-events:auto}
+.an-fs-btn:hover{opacity:1}
+.an-stage.an-expanded .an-fs-open{display:none}
+.an-stage:not(.an-expanded) .an-fs-close{display:none}
+/* Развёрнутая сцена: на всё окно браузера, пропорции кадра сохранены
+   (--an-ar ставит parser.js из реального разрешения потока), сцена
+   центрирована, фон вокруг затемнён */
+.an-stage.an-expanded{position:fixed;z-index:1000;left:50%;top:50%;
+  transform:translate(-50%,-50%);margin:0;
+  width:min(100vw, 100vh * var(--an-ar, 1.7778));
+  height:min(100vh, 100vw / var(--an-ar, 1.7778));
+  background:#0b0e14;border:none;border-radius:0}
+/* Прокрутка страницы блокируется, пока сцена развёрнута */
+body.an-fs-lock{overflow:hidden}
+
+/* === Pokrov v3 (база v2): кнопка «Картинка в картинке» ============= */
+/* Вторая кнопка рядом с «Развернуть» — левее на ширину кнопки и зазора */
+.an-pip-btn{right:50px}
+
+/* === Pokrov v6 (база v5): пуш = жёлтый рейз, таймбанк, синий фолд ==== */
+/* Полная белая заливка стола в фолде (таймбанк пуст, карт нет) */
+.ovr-folded{position:absolute;inset:0;background:rgba(255,255,255,.92)}
+/* Бейдж отсчёта таймбанка справа сверху оверлея */
+.an-timer{position:absolute;top:6px;right:6px;z-index:70;min-width:34px;
+  padding:2px 7px;border-radius:8px;background:#4caf50;color:#0b0e14;
+  font-weight:700;font-size:14px;line-height:1.4;text-align:center;
+  border:1px solid rgba(255,255,255,.5)}
+/* Меньше 5 секунд — мигание, чтобы привлечь внимание */
+.an-timer-low{animation:an-timer-blink .8s steps(2,start) infinite}
+@keyframes an-timer-blink{50%{opacity:.25}}
+
+/* === Pokrov v7 (база v6): уточнённые сценарии заливки =============== */
+/* Ожидание: карты есть, таймбанк пуст — полупрозрачная белая заливка;
+   шкала весов (полосы или панель) рисуется поверх — действие по умолчанию */
+.ovr-wait{position:absolute;inset:0;background:rgba(255,255,255,.16)}
+
+/* === Pokrov v11: отладка шаблонов парсинга столов ===================== */
+.pt-select{min-width:220px}
+.pt-stage{position:relative;width:100%;min-height:200px;border:2px dashed #3a4250;
+  border-radius:10px;overflow:hidden;background:#10141c}
+.pt-stage.over{border-color:#ffb300}
+.pt-stage img{display:block;width:100%;height:auto}
+.pt-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#8a93a6;font-size:14px;text-align:center;padding:20px;pointer-events:none;z-index:0}
+.pt-stage.hasimg .pt-empty{display:none}
+.pt-zones{position:absolute;inset:0;z-index:1}
+.pt-zone{position:absolute;border:2px solid #4caf50;background:rgba(76,175,80,.12);
+  box-sizing:border-box}
+.pt-zone:hover{border-color:#ffb300;background:rgba(255,179,0,.18)}
+.pt-tag{position:absolute;left:0;top:-20px;font-size:11px;line-height:18px;padding:0 6px;
+  border-radius:6px;background:rgba(11,14,20,.75);color:#fff;white-space:nowrap}
+.pt-tip{position:fixed;z-index:2000;pointer-events:none;display:none;padding:6px 10px;
+  border-radius:8px;background:rgba(11,14,20,.92);color:#fff;font-size:12px;max-width:320px;
+  box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.pt-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.pt-col{min-width:0}
+.pt-hint{font-size:12px;opacity:.75;margin:6px 0}
+.pt-json{width:100%;min-height:260px;font:12px/1.5 ui-monospace,monospace;border-radius:8px;
+  padding:8px;box-sizing:border-box}
+.pt-err{border-color:#ff5252 !important}
+@media (max-width:900px){.pt-grid{grid-template-columns:1fr}}
+
+/* === Pokrov v12: панель опций и редактирование зон ==================== */
+.pt-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.pt-fname{font-size:12px;opacity:.75}
+.pt-zone{cursor:move}
+.pt-zone.sel{border-color:#ffb300;background:rgba(255,179,0,.18);z-index:2}
+.pt-sub{position:absolute;border:2px solid #29b6f6;background:rgba(41,182,246,.10);
+  box-sizing:border-box;cursor:move}
+.pt-sub.sel{border-color:#ffb300;background:rgba(255,179,0,.20);z-index:3}
+.pt-zone .pt-handle,.pt-sub .pt-handle{position:absolute;right:-5px;bottom:-5px;width:10px;
+  height:10px;background:#ffb300;border:1px solid #fff;cursor:nwse-resize}
+.pt-sub .pt-tag{font-size:10px}
